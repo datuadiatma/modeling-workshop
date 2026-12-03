@@ -2,9 +2,9 @@
 numbering: false
 ---
 
-# Welcome
+# Numerical Modeling Workshop
 
-## Young - Owens Group | Fall 2026 Numerical Modeling Internal Workshop
+## Young - Owens Group | Fall 2026 
 
 Prepared by __Datu Adiatma__ ([yadiatma@fsu.edu](mailto:yadiatma@fsu.edu))
 
@@ -16,7 +16,7 @@ This website contains notes and activities for the Fall 2026 Young - Owens group
 
 The goal of this sesssion is to give a broad overview of numerical modeling (especially geochemical box modeling), and an introduction to Python programming.
 
-This mini workshop is not intended to provide the most comprehensive view to numerical modeling and Python programming. Please take a look at the additional resources section to find references and extra resources associated with this topic.
+This mini workshop is not intended to provide the most comprehensive course on numerical modeling and Python programming. Please take a look at the additional resources section to find references and extra resources associated with this topic.
 
 :::{caution} Disclaimer
 :class: dropdown

@@ -48,6 +48,15 @@ project:
       title: "Carbon Cycle Model"
       children:
         - file: week/04_Carbon/01-Carbon.md
+    
+    - file: week/05_CarbonSulfur/index.md
+      title: "Carbon and Sulfur Cycle Model"
+      children:
+        - file: week/05_CarbonSulfur/01-CarbonSulfur.md
+    
+    - file: week/06_Resources/index.md
+      title: "Additional Resources"
+
 
 site:
   template: book-theme
