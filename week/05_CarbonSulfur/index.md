@@ -1,12 +1,6 @@
 # Carbon and Sulfur Cycle Model
 In this exercise we will reproduce the carbon and sulfur isotope box model from [Young et al. (2019)](../../_assets/Young_etal_2019.pdf), who used it to explain the paired positive δ¹³C and δ³⁴S excursions across the Llandovery–Wenlock boundary (early Silurian). This interval is associated with the Ireviken extinction event, when about 80% of conodont species went extinct. The model is small enough to write from scratch, and it shows how a short burst of organic carbon and pyrite burial can shift the isotopic composition of seawater.
 
-:::{tip} Learning Objectives
-By the end of this exercise you should be able to:
-- write the mass balance and isotope mass balance equations for the marine DIC and sulfate reservoirs
-- solve them with forward Euler in Python
-:::
-
 I recommend using a Jupyter Notebook for this exercise. If you don't have one installed
 or don't remember how to use it, you can use a Google Colab Notebook by going to
 [https://colab.research.google.com](https://colab.research.google.com) and 
