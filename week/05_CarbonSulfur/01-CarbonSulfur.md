@@ -3,11 +3,11 @@
 
 ## Backgound
 
-Organic matter and pyrite are both depleted in the heavy isotope relative to the seawater they form from. Organic carbon is about 28‰ lighter than DIC (dissolved inorganic carbon), and pyrite is about 30‰ lighter than seawater sulfate. When more organic carbon and pyrite are buried, more of the light isotope is removed from the ocean, and the δ¹³C of DIC and the δ³⁴S of sulfate both become more positive.
+Organic matter and pyrite are both depleted in the heavy isotope relative to the seawater they form from. Organic carbon is about 28‰ lighter than DIC (dissolved inorganic carbon), and pyrite is about 30‰ lighter than seawater sulfate. When more organic carbon and pyrite are buried, more of the light isotope is removed from the ocean, and the $\delta^{13}C$ of DIC and the $\delta^{34}S$ of sulfate both become more positive.
 
-Burial of both organic carbon and pyrite increases when the ocean has more anoxic and sulfidic (euxinic) seafloor. This is why parallel positive δ¹³C and δ³⁴S excursions are often interpreted as evidence for an expansion of euxinia (e.g., [Gill et al., 2011](doi:10.1038/nature09700); [Owens et al., 2013](https://www.pnas.org/doi/abs/10.1073/pnas.1305304110)).
+Burial of both organic carbon and pyrite increases when the ocean has more anoxic and sulfidic (euxinic) seafloor. This is why parallel positive $\delta^{13}C$ and $\delta^{34}S$ excursions are often interpreted as evidence for an expansion of euxinia (e.g., [Gill et al., 2011](doi:10.1038/nature09700); [Owens et al., 2013](https://www.pnas.org/doi/abs/10.1073/pnas.1305304110)).
 
-[Young et al. (2019)](doi:10.1016/j.epsl.2019.02.023) measured δ¹³C and δ³⁴S of carbonate-associated sulfate (CAS) in two sections, Pete Hanson Creek in Nevada and Newsom Roadcut in Tennessee. Both sections show a δ¹³C excursion of about +4‰ and a δ³⁴S excursion of +8‰ to +18‰. They used a box model to ask how much organic carbon and pyrite burial is needed to produce these excursions.
+[Young et al. (2019)](doi:10.1016/j.epsl.2019.02.023) measured $\delta^{13}C$ and $\delta^{34}S$ of carbonate-associated sulfate (CAS) in two sections, Pete Hanson Creek in Nevada and Newsom Roadcut in Tennessee. Both sections show a $\delta^{13}C$ excursion of about +4‰ and a $\delta^{34}S$ excursion of +8‰ to +18‰. They used a box model to ask how much organic carbon and pyrite burial is needed to produce these excursions.
 
 ## Model setup
 The model has two reservoirs, marine DIC and marine sulfate. Each reservoir has one input (weathering) and two outputs (burial).
@@ -33,7 +33,7 @@ For carbon, we track the total amount of the isotope signal, $M_C \delta_C$:
 
 $$ \frac{d(M_C \delta_C)}{dt} = F_{w,C}\,\delta_w - F_{carb}\,\delta_C - F_{org}\,(\delta_C + \Delta_{org}) $$
 
-Here $\Delta_{org} = \delta_{org} - \delta_C = -28‰$. Carbonate is buried with the same δ¹³C as seawater, so it does not fractionate.
+Here $\Delta_{org} = \delta_{org} - \delta_C = -28‰$. Carbonate is buried with the same $\delta^{13}C$ as seawater, so it does not fractionate.
 
 Expanding the left side with the product rule, $M_C \frac{d\delta_C}{dt} + \delta_C \frac{dM_C}{dt}$, and substituting the mass balance equation, most of the terms cancel. We are left with:
 
@@ -61,7 +61,7 @@ All starting values come from Table S3 of [Young et al. (2019)](doi:10.1016/j.ep
 | Fractionated burial (mol/Myr)   | 5 × 10¹⁸ (organic C)  | 0.7 × 10¹⁸ (pyrite)    |
 | Fractionation, Δ (‰)            | −28                   | −32                    |
 
-You can check that the model starts at steady state. For carbon, the weathering input is 25 × (−4.6) = −115, and the burial output is 20 × 1 + 5 × (1 − 28) = −115. The two are equal, so δ¹³C does not change before the perturbation. The sulfur side also balances (1.5 × 8 = 12, and 0.7 × (−9) + 0.8 × 23 ≈ 12.1).
+You can check that the model starts at steady state. For carbon, the weathering input is 25 × (−4.6) = −115, and the burial output is 20 × 1 + 5 × (1 − 28) = −115. The two are equal, so $\delta^{13}C$ does not change before the perturbation. The sulfur side also balances (1.5 × 8 = 12, and 0.7 × (−9) + 0.8 × 23 ≈ 12.1).
 
 ## Reproduce the model in Python
 Now that we know the governing equations, initial values, and other parameters, we can translate all those information into Python code.
@@ -190,9 +190,9 @@ Here is where we solve the ODEs using the forward euler method. Recall the forwa
 
 $$ y(t + \Delta t) =y(t) +  \frac{dy(t)}{dt} \times \Delta t$$
 
-In plain language this formula means that we can make a numerical solutions of ODEs by stepping forward in time: start from a known state, estimate how fast it's changing, and take a small step.
+In plain language this formula means that we can calculate numerical solutions of ODEs by stepping forward in time: start from a known state, estimate how fast it's changing, and take a small step.
 
-Here is the how you implement the forward euler method in Python
+Here is how you implement the forward euler method in Python
 ```Python
 for i in range(n - 1):
 
@@ -232,7 +232,7 @@ print(f"Extra pyrite buried : {extra_pyr:.2e} mol S")
 Lastly, here is how you plot the model result using the `matplotlib` library.
 
 ```python
-ig, ax = plt.subplots(3, 1, figsize=(6, 8), sharex=True)
+fig, ax = plt.subplots(3, 1, figsize=(6, 8), sharex=True)
 
 # d13C
 ax[0].plot(t, d13C, color='steelblue', lw=2)
